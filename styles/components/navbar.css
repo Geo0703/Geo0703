@@ -1,0 +1,164 @@
+/* ==========================================================================
+   NAVBAR.CSS — Componente de Navegação Fixa e Menu Mobile
+   Bloco BEM: .navbar
+   ========================================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+html.page--dark .navbar {
+  background-color: rgba(9, 13, 22, 0.9);
+}
+
+.navbar__container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Identidade visual no canto esquerdo */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.navbar__monogram {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+html.page--dark .navbar__monogram {
+  background-color: #0284c7;
+}
+
+.navbar__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.navbar__brand-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.navbar__brand-role {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+/* Links desktop */
+.navbar__links {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.navbar__link:hover {
+  color: var(--color-primary);
+}
+
+/* Ações à direita (CV, tema, menu mobile) */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar__cta-desktop {
+  display: none;
+}
+
+.navbar__print-desktop {
+  display: none;
+}
+
+/* Menu expansível mobile */
+.navbar__mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.navbar__mobile-menu--open {
+  display: flex;
+}
+
+.navbar__mobile-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.navbar__mobile-link:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.navbar__mobile-link--highlight {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .navbar__container {
+    padding: 0 1.5rem;
+  }
+
+  .navbar__cta-desktop {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar__links {
+    display: flex;
+  }
+
+  .navbar__menu-toggle,
+  .navbar__mobile-menu {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar__print-desktop {
+    display: inline-flex;
+  }
+}
