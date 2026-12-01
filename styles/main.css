@@ -1,0 +1,10 @@
+/* ==========================================================================
+   MAIN.CSS — Ponto de entrada do CSS Externo (Arquitetura BEM)
+   Importa a base global e cada componente de forma desacoplada.
+   ========================================================================== */
+
+@import url('./base.css');
+@import url('./components/navbar.css');
+@import url('./components/hero.css');
+@import url('./components/sections.css');
+@import url('./components/interactive.css');
