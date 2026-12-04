@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Geovane Augusto</title>
+  <!-- Favicon, ícone iOS e Manifesto PWA -->
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="manifest" href="./manifest.json" />
   <!-- CSS Externo componentizado seguindo a metodologia BEM -->
   <link rel="stylesheet" href="./styles/main.css" />
   <!-- Ícones Lucide -->
@@ -15,7 +21,7 @@
   <header class="navbar no-print">
     <div class="navbar__container">
       <a href="#topo" class="navbar__brand">
-        <span class="navbar__monogram">GA</span>
+        <img src="./logo.png" alt="Logo GA — Geovane Augusto" class="navbar__logo" />
         <div class="navbar__brand-text">
           <span class="navbar__brand-name">Geovane Augusto</span>
           <span class="navbar__brand-role">Software · Automação · Cloud</span>
@@ -810,6 +816,13 @@
         renderCerts();
       });
     });
+
+    /* Registro do Service Worker para habilitar instalação como PWA */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

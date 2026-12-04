@@ -162,3 +162,16 @@ html.page--dark .navbar__monogram {
     display: inline-flex;
   }
 }
+
+/* Logo GA em imagem PNG transparente */
+.navbar__logo {
+  height: 2.5rem;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.navbar__brand:hover .navbar__logo {
+  transform: scale(1.04);
+}
