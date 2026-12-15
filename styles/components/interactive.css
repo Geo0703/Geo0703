@@ -162,8 +162,23 @@ html.page--dark .filter-bar__btn--active {
   color: var(--color-text-muted);
 }
 
+.project-card__links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .project-card__ext-link:hover {
   color: var(--color-text);
+}
+
+.project-card__ext-link--primary {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.project-card__ext-link--primary:hover {
+  color: var(--color-primary-hover);
 }
 
 /* Grade de certificações */
@@ -330,6 +345,7 @@ html.page--dark .filter-bar__btn--active {
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 0.75rem;

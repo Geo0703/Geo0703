@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Geovane Augusto</title>
+  <title>Geovane Augusto — Engenheiro de Software em Formação | Portfólio &amp; Currículo</title>
   <!-- Favicon, ícone iOS e Manifesto PWA -->
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="apple-mobile-web-app-title" content="Geovane Augusto" />
   <meta name="theme-color" content="#050505" />
   <link rel="manifest" href="./manifest.json" />
   <!-- CSS Externo componentizado seguindo a metodologia BEM -->
@@ -143,7 +143,7 @@
           <p class="hero__kpi-label">Certificações técnicas</p>
         </div>
         <div class="hero__kpi">
-          <p class="hero__kpi-value">11</p>
+          <p class="hero__kpi-value">12</p>
           <p class="hero__kpi-label">Repositórios públicos</p>
         </div>
       </div>
@@ -290,7 +290,7 @@
           <i data-lucide="folder-git-2" class="section-header__icon"></i>
           <div>
             <h2 class="section-header__title">Projetos &amp; Destaques</h2>
-            <p id="projectsCount" class="section-header__subtitle">Exibindo 7 projetos</p>
+            <p id="projectsCount" class="section-header__subtitle">Exibindo 8 projetos</p>
           </div>
         </div>
         <div id="projectFilters" class="filter-bar no-print"></div>
@@ -426,6 +426,10 @@
       <div id="modalTags" class="modal__tags"></div>
       <div class="modal__footer">
         <button id="closeModalSecondary" type="button" class="btn btn--outline btn--sm">Fechar</button>
+        <a id="modalDemoLink" href="https://geo0703.github.io/MarkPdf/" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm is-hidden">
+          <span id="modalDemoText">Testar online</span>
+          <i data-lucide="globe" width="14" height="14"></i>
+        </a>
         <a id="modalLink" href="https://github.com/Geo0703" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
           <span id="modalLinkText">Ver no GitHub</span>
           <i data-lucide="external-link" width="14" height="14"></i>
@@ -447,6 +451,19 @@
 
     /* Dados dos projetos exibidos no portfólio */
     const PROJECTS = [
+      {
+        id: 'markpdf',
+        title: 'MarkPDF — Editor de PDF via Markdown',
+        category: 'Automação & IA',
+        badge: 'v2.0 · Full-Stack & MCP',
+        summary: 'Aplicação web PWA gratuita para editar PDFs via Markdown mantendo o layout original, com OCR automático, tarja LGPD, senha AES-256 e servidor MCP para economia de tokens em IA.',
+        details: 'Plataforma web responsiva (desktop e mobile) que une a praticidade do Markdown à fidelidade visual do PDF. Permite editar blocos de texto com preview ao vivo em canvas e reflow dinâmico, converter PDF e Markdown nos dois sentidos (com OCR via Tesseract e 5 temas CSS via WeasyPrint), organizar páginas, aplicar tarja preta definitiva (LGPD), proteger arquivos com senha AES-256 sem salvar dados no servidor (histórico local no IndexedDB) e integrar agentes de IA via servidor MCP com leitura cirúrgica por seção — reduzindo o consumo de tokens em mais de 85% frente ao texto completo e acima de 95% frente ao PDF bruto.',
+        tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'PyMuPDF', 'MCP / IA', 'PWA'],
+        url: 'https://github.com/Geo0703/MarkPdf',
+        linkLabel: 'Ver no GitHub',
+        demoUrl: 'https://geo0703.github.io/MarkPdf/',
+        demoLabel: 'Testar app online'
+      },
       {
         id: 'hackathon-atria',
         title: 'Hackathon de IA e Automação — 1º Lugar',
@@ -662,10 +679,18 @@
             </div>
             <div class="project-card__footer no-print">
               <button type="button" data-open-project="${p.id}" class="project-card__details-btn">Ver detalhes</button>
-              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="project-card__ext-link">
-                <span>Abrir link</span>
-                <i data-lucide="arrow-up-right" width="14" height="14"></i>
-              </a>
+              <div class="project-card__links">
+                ${p.demoUrl ? `
+                  <a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="project-card__ext-link project-card__ext-link--primary">
+                    <span>Testar online</span>
+                    <i data-lucide="globe" width="14" height="14"></i>
+                  </a>
+                ` : ''}
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="project-card__ext-link">
+                  <span>${p.demoUrl ? 'GitHub' : 'Abrir link'}</span>
+                  <i data-lucide="arrow-up-right" width="14" height="14"></i>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -685,6 +710,17 @@
       document.getElementById('modalTags').innerHTML = p.tags.map((t) => `<span class="tag">${t}</span>`).join('');
       document.getElementById('modalLink').href = p.url;
       document.getElementById('modalLinkText').textContent = p.linkLabel;
+      const demoLink = document.getElementById('modalDemoLink');
+      const demoText = document.getElementById('modalDemoText');
+      if (demoLink && demoText) {
+        if (p.demoUrl) {
+          demoLink.href = p.demoUrl;
+          demoText.textContent = p.demoLabel || 'Testar online';
+          demoLink.classList.remove('is-hidden');
+        } else {
+          demoLink.classList.add('is-hidden');
+        }
+      }
       modal.classList.add('modal--open');
       if (window.lucide) lucide.createIcons();
     }
